@@ -122,55 +122,6 @@
             text-shadow: 0 0 10px rgba(6, 182, 212, 0.7);
         }
 
-        /* --- Skill Animation Logic --- */
-        
-        /* 1. The Ring SVG Container */
-        .skill-ring-svg-container {
-            opacity: 0;
-            transition: opacity 0.3s ease;
-        }
-        
-        .skill-item:hover .skill-ring-svg-container {
-            opacity: 1;
-            filter: drop-shadow(0 0 8px rgba(6, 182, 212, 0.5));
-            filter: drop-shadow(0 0 15px rgba(6, 182, 212, 0.6));
-        }
-
-        /* 2. The Progress Path Animation */
-        .skill-ring-circle {
-            transition: stroke-dashoffset 1s cubic-bezier(0.4, 0, 0.2, 1);
-            stroke-dashoffset: var(--circumference); /* Start empty */
-        }
-
-        .skill-item:hover .skill-ring-circle {
-            stroke-dashoffset: var(--target-offset); /* Fill on hover */
-            box-shadow: 0 0 25px 5px rgba(6, 182, 212, 0.3);
-        }
-
-        /* 3. Icon Glow & Scale */
-        .skill-icon-wrapper {
-            transition: all 0.4s ease;
-            border-radius: 50%;
-        }
-        
-        .skill-item:hover .skill-icon-wrapper {
-            transform: scale(0.8);
-            /* box-shadow: 0 0 25px 5px rgba(6, 182, 212, 0.3); */ /* Removed Neon Cyan Glow */
-            background: rgba(6, 181, 212, 0);
-        }
-        
-        /* 4. Text Fade In */
-        .skill-percent {
-            opacity: 0;
-            transform: translateY(5px);
-            transition: all 0.3s ease 0.1s; /* Slight delay */
-        }
-
-        .skill-item:hover .skill-percent {
-            opacity: 1;
-            transform: translateY(0);
-        }
-        
         /* Badge Animation */
         #lc-badge {
             transition: opacity 0.5s ease, transform 0.5s ease;
@@ -200,7 +151,6 @@
                 <a href="#about" class="nav-link px-4 py-1.5 rounded-full text-sm text-gray-300 transition-all duration-300">About</a>
                 <a href="#experience" class="nav-link px-4 py-1.5 rounded-full text-sm text-gray-300 transition-all duration-300">Experience</a>
                 <a href="#projects" class="nav-link px-4 py-1.5 rounded-full text-sm text-gray-300 transition-all duration-300">Projects</a>
-                <a href="#skills" class="nav-link px-4 py-1.5 rounded-full text-sm text-gray-300 transition-all duration-300">Skills</a>
                 <a href="#stats" class="nav-link px-4 py-1.5 rounded-full text-sm text-gray-300 transition-all duration-300">Stats</a>
             </div>
             <a href="#contact" class="px-5 py-2 rounded-full bg-gradient-to-r from-cyan-600 to-purple-600 text-xs font-bold tracking-wide hover:opacity-90 transition-opacity">
@@ -214,7 +164,6 @@
         <a href="#about" class="mobile-link text-3xl font-bold text-white hover:text-cyan-400 px-8 py-4 rounded-full transition-all duration-300">About</a>
         <a href="#experience" class="mobile-link text-3xl font-bold text-white hover:text-cyan-400 px-8 py-4 rounded-full transition-all duration-300">Experience</a>
         <a href="#projects" class="mobile-link text-3xl font-bold text-white hover:text-cyan-400 px-8 py-4 rounded-full transition-all duration-300">Projects</a>
-        <a href="#skills" class="mobile-link text-3xl font-bold text-white hover:text-cyan-400 px-8 py-4 rounded-full transition-all duration-300">Skills</a>
         <a href="#stats" class="mobile-link text-3xl font-bold text-white hover:text-cyan-400 px-8 py-4 rounded-full transition-all duration-300">Stats</a>
         <a href="#contact" class="mobile-link text-3xl font-bold text-white hover:text-cyan-400 px-8 py-4 rounded-full transition-all duration-300">Contact</a>
     </div>
@@ -302,16 +251,6 @@
             
             <div id="project-grid" class="grid grid-cols-1 md:grid-cols-2 gap-8">
                 <!-- Project Cards Injected by JS -->
-            </div>
-        </section>
-
-        <!-- Skills Section -->
-        <section id="skills" class="py-20">
-            <div class="glass-panel rounded-3xl p-8 md:p-12 text-center">
-                <h2 class="text-3xl font-bold mb-12">TECHNOLOGY STACK</h2>
-                <div id="skills-container" class="flex flex-wrap justify-center gap-6">
-                    <!-- Skills Injected by JS -->
-                </div>
             </div>
         </section>
 
@@ -469,23 +408,6 @@
             }
         ];
 
-        const skills = [
-            { name: "DSA", icon: "media/dsa.png", percent: 90, title: "DS and Algo" },
-            { name: "Python", icon: "https://img.icons8.com/3d-fluency/1500/python.png", percent: 80, title: "Python" },
-            { name: "C++", icon: "https://img.icons8.com/fluency/1500/c-plus-plus-logo.png", percent: 60, title: "C++" },
-            { name: "Java", icon: "https://img.icons8.com/3d-fluency/1500/java-coffee-cup-logo.png", percent: 50, title: "Java" },
-            { name: "MySQL", icon: "https://img.icons8.com/color/1500/mysql-logo.png", percent: 70, title: "MySQL" },
-            { name: "MongoDB", icon: "https://img.icons8.com/color/1500/mongodb.png", percent: 70, title: "MongoDB" },
-            { name: "JavaScript", icon: "https://img.icons8.com/arcade/1500/javascript.png", percent: 40, title: "JavaScript" },
-            { name: "HTML", icon: "https://img.icons8.com/3d-fluency/1500/source-code.png", percent: 60, title: "HTML" },
-            { name: "Django", icon: "https://img.icons8.com/external-tal-revivo-green-tal-revivo/100/external-django-a-high-level-python-web-framework-that-encourages-rapid-development-logo-green-tal-revivo.png", percent: 40, title: "Django" },
-            { name: "NodeJS", icon: "https://img.icons8.com/color/1500/nodejs.png", percent: 60, title: "NodeJS" },
-            { name: "ReactJS", icon: "https://img.icons8.com/external-tal-revivo-color-tal-revivo/100/external-react-a-javascript-library-for-building-user-interfaces-logo-color-tal-revivo.png", percent: 65, title: "ReactJS" },
-            { name: "PyTorch", icon: "https://img.icons8.com/arcade/1500/pytorch.png", percent: 70, title: "PyTorch" },
-            { name: "Langchain", icon: "media/langchain-color.png", percent: 50, title: "Langchain" },
-            { name: "Hadoop", icon: "https://img.icons8.com/color/1500/hadoop-distributed-file-system.png", percent: 30, title: "Hadoop" },
-        ];
-
         // --- 2. Render Functions ---
         function renderProjects() {
             const container = document.getElementById('project-grid');
@@ -517,57 +439,12 @@
             `).join('');
         }
 
-        function renderSkills() {
-            const container = document.getElementById('skills-container');
-            const radius = 32;
-            const circumference = 2 * Math.PI * radius;
-
-            container.innerHTML = skills.map((s, index) => {
-                const dashOffset = circumference - (s.percent / 100) * circumference;
-                
-                return `
-                <div class="glass-card p-4 rounded-xl flex flex-col items-center gap-3 relative group w-32 skill-item opacity-0 cursor-pointer" 
-                     style="--target-offset: ${dashOffset}; --circumference: ${circumference};">
-
-                    <div class="relative w-20 h-20 flex items-center justify-center">
-                        <svg class="w-full h-full transform -rotate-90 skill-ring-svg-container">
-                            <!-- Background Circle -->
-                            <circle
-                                cx="50%" cy="50%" r="${radius}"
-                                stroke="rgba(255,255,255,0.1)"
-                                stroke-width="4"
-                                fill="transparent"
-                            />
-                            <!-- Progress Circle -->
-                            <circle
-                                class="skill-ring-circle"
-                                cx="50%" cy="50%" r="${radius}"
-                                stroke="#06b6d4"
-                                stroke-width="4"
-                                fill="transparent"
-                                stroke-dasharray="${circumference}"
-                                stroke-dashoffset="${circumference}" 
-                            />
-                        </svg>
-                        <div class="absolute inset-0 flex items-center justify-center skill-icon-wrapper">
-                            <img src="${s.icon}" alt="${s.name}" class="w-8 h-8 object-contain">
-                        </div>
-                    </div>
-                    <div class="text-center">
-                        <p class="text-sm font-bold text-white mb-1">${s.name}</p>
-                        <p class="text-xs text-cyan-400 font-mono font-bold skill-percent">${s.percent}%</p>
-                    </div>
-                </div>
-            `}).join('');
-        }
-
         // --- 3. Animation Setup (GSAP + Three.js) ---
         window.addEventListener('load', () => {
             // Hide Loader
             gsap.to("#loader", { opacity: 0, duration: 0.5, onComplete: () => document.getElementById("loader").style.display = "none" });
 
             renderProjects();
-            renderSkills();
 
             // Register ScrollTrigger
             gsap.registerPlugin(ScrollTrigger);
@@ -606,18 +483,6 @@
                     duration: 0.6,
                     ease: "power2.out"
                 });
-            });
-
-            // Skill Items Fade In (Removed Ring Animation from here)
-            gsap.to(".skill-item", {
-                scrollTrigger: {
-                    trigger: "#skills",
-                    start: "top 75%"
-                },
-                opacity: 1,
-                y: 0,
-                stagger: 0.05,
-                duration: 0.5
             });
 
             // Fetch Data
