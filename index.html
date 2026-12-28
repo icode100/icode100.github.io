@@ -122,6 +122,21 @@
             text-shadow: 0 0 10px rgba(6, 182, 212, 0.7);
         }
 
+        .activity-grid {
+            display: grid;
+            grid-template-rows: 1.5rem repeat(7, 1fr);
+            gap: 3px;
+            min-width: 680px;
+            font-size: 11px;
+            color: #9ca3af;
+            align-items: center;
+        }
+        .activity-day {
+            aspect-ratio: 1;
+            border-radius: 3px;
+        }
+        .activity-day:hover { outline: 1px solid white; }
+
         /* Badge Animation */
         #lc-badge {
             transition: opacity 0.5s ease, transform 0.5s ease;
@@ -326,6 +341,17 @@
                         </div>
                     </div>
                 </a>
+                <article class="glass-card md:col-span-2 min-w-0 rounded-2xl p-5 md:p-8">
+                    <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+                        <h3 class="text-2xl font-bold">GitHub contributions</h3>
+                        <a href="https://github.com/icode100" target="_blank" rel="noopener noreferrer" class="text-cyan-400 hover:underline">@icode100 ↗</a>
+                    </div>
+                    <p id="activity-summary" class="text-sm text-gray-400 mb-3">Loading contribution history…</p>
+                    <div id="activity-scroll" class="overflow-x-auto pb-3" tabindex="0" aria-label="GitHub activity by day">
+                        <div id="activity-grid" class="activity-grid"></div>
+                    </div>
+                    <div id="activity-legend" class="flex items-center justify-end gap-1 text-xs text-gray-400"></div>
+                </article>
             </div>
         </section>
 
@@ -487,6 +513,7 @@
 
             // Fetch Data
             fetchStats();
+            loadActivity();
 
             // Add Project Card Click Listeners
             setupProjectModal();
@@ -587,6 +614,71 @@
         initThreeJS();
 
         // --- 5. Data Fetching & Counter Animation ---
+        async function loadActivity() {
+            const summary = document.getElementById('activity-summary');
+            const sources = [
+                'https://github-contributions-api.jogruber.de/v4/icode100?y=last',
+                'data/github_activity.json'
+            ];
+            for (const source of sources) {
+                try {
+                    const response = await fetch(source, { signal: AbortSignal.timeout(8000) });
+                    if (!response.ok) continue;
+                    const { contributions } = await response.json();
+                    if (!contributions?.length) continue;
+                    renderActivity(contributions, summary);
+                    return;
+                } catch {
+                    // Use the bundled snapshot if the public feed is unavailable.
+                }
+            }
+            summary.textContent = 'View contribution history on GitHub using the profile link above.';
+        }
+
+        function renderActivity(days, summary) {
+            const grid = document.getElementById('activity-grid');
+            const colors = ['#252934', '#164e63', '#0e7490', '#06b6d4', '#67e8f9'];
+            const offset = new Date(days[0].date).getUTCDay();
+            const weeks = Math.ceil((offset + days.length) / 7);
+            grid.style.gridTemplateColumns = `2rem repeat(${weeks}, minmax(0, 1fr))`;
+            const dateLabel = date => new Date(date).toLocaleDateString('en-US', {
+                month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC'
+            });
+            const total = days.reduce((sum, day) => sum + day.count, 0);
+            summary.textContent = `${total.toLocaleString()} contributions · ${dateLabel(days[0].date)} – ${dateLabel(days.at(-1).date)}`;
+
+            function cell(column, row, label = '') {
+                const el = document.createElement('span');
+                el.style.gridColumn = column;
+                el.style.gridRow = row;
+                el.textContent = label;
+                grid.append(el);
+                return el;
+            }
+            ['Mon', 'Wed', 'Fri'].forEach((label, i) => cell(1, 3 + 2 * i, label));
+            days.forEach(({ date, count, level }, i) => {
+                const week = Math.floor((offset + i) / 7);
+                if (date.endsWith('-01') && week < weeks - 2) {
+                    cell(week + 2, 1, dateLabel(date).split(' ')[0]);
+                }
+                const day = cell(week + 2, 2 + (offset + i) % 7);
+                day.className = 'activity-day';
+                day.style.backgroundColor = colors[level];
+                day.title = `${dateLabel(date)} · ${count} contribution${count === 1 ? '' : 's'}`;
+            });
+            const legend = document.getElementById('activity-legend');
+            legend.append('Less');
+            for (const color of colors) {
+                const swatch = document.createElement('span');
+                swatch.className = 'activity-day w-3';
+                swatch.style.backgroundColor = color;
+                legend.append(swatch);
+            }
+            legend.append('More');
+            const scroll = document.getElementById('activity-scroll');
+            scroll.scrollLeft = scroll.scrollWidth;
+        }
+
         async function fetchStats() {
             // Helper to animate numbers
             const animateCounter = (id, endValue) => {
