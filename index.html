@@ -432,36 +432,36 @@
         // --- 1. Data Definitions ---
         const projects = [
             {
-                title: "Lape (KG Queries)",
-                desc: "Laplace distribution model for complex Knowledge Graph queries, outperforming state-of-the-art probabilistic models.",
-                tags: ["Python", "AI", "Research"],
-                link: "https://github.com/icode100/lape",
-                website:'',
-                color: "from-purple-500 to-pink-500"
-            },
-            {
-                title: "AniCyGAN",
-                desc: "CycleGAN implementation generating anime characters from real photos. Trained on 2000+ image dataset.",
-                tags: ["PyTorch", "GANs", "CV"],
-                link: "https://github.com/icode100/anicygan",
-                website:'https://anicygan.streamlit.app/',
+                title: "iNotes",
+                icon: "media/inotes.png",
+                desc: "A native notebook for Mac and iPad that combines handwriting, Markdown and LaTeX equations on the same page.",
+                tags: ["Swift", "SwiftUI", "PencilKit"],
+                link: "https://github.com/icode100/iNotes",
                 color: "from-cyan-500 to-blue-500"
             },
             {
-                title: "Revsy",
-                desc: "Curated note-taking application designed for interview preparation and quick revision.",
-                tags: ["React", "Node", "Firebase"],
-                link: "https://github.com/icode100/Revsy",
-                website:'https://revsy.vercel.app/',
+                title: "Macemo",
+                icon: "media/macemo.png",
+                desc: "An offline emoji picker for the Mac menu bar. Search by phrases like “puppy eyes” or type a colon shortcut to insert an emoji.",
+                tags: ["Swift", "AppKit", "macOS"],
+                link: "https://github.com/icode100/macemo",
+                color: "from-yellow-400 to-orange-500"
+            },
+            {
+                title: "DeclaraTree",
+                icon: "media/declaratree.png",
+                desc: "A VS Code extension that groups Java packages and highlights classes and interfaces in Explorer without running a build.",
+                tags: ["TypeScript", "VS Code", "Java"],
+                link: "https://github.com/icode100/declaratree",
                 color: "from-green-400 to-emerald-600"
             },
             {
-                title: "Hostel Management",
-                desc: "Full-stack Django & React system for managing hostel operations with SQLite integration.",
-                tags: ["Django", "React", "SQLite"],
-                link: "https://github.com/icode100/epic1",
-                website:'',
-                color: "from-orange-400 to-red-500"
+                title: "Quiz Builder",
+                desc: "A GATE CSE practice app with timed quizzes and answer reviews. Resume on another device with your timer, notes and answers intact.",
+                tags: ["JavaScript", "Firebase", "Firestore"],
+                link: "https://github.com/icode100/quiz-builder",
+                website: "https://gate-cse-practice-nine.vercel.app/",
+                color: "from-purple-500 to-pink-500"
             }
         ];
 
@@ -489,7 +489,10 @@
                 <div data-project-index="${index}" class="glass-card rounded-xl overflow-hidden group flex flex-col h-full opacity-0 project-card cursor-pointer" style="transition-delay: ${index * 100}ms">
                     <div class="h-2 bg-gradient-to-r ${p.color}"></div>
                     <div class="p-8 flex flex-col flex-grow">
-                        <h3 class="text-2xl font-bold text-white mb-3 group-hover:text-cyan-400 transition-colors">${p.title}</h3>
+                        <h3 class="flex items-center gap-3 min-h-14 text-2xl font-bold text-white mb-3 group-hover:text-cyan-400 transition-colors">
+                            ${p.icon ? `<img src="${p.icon}" alt="" width="56" height="56" class="shrink-0 object-contain">` : ''}
+                            ${p.title}
+                        </h3>
                         <p class="text-gray-400 mb-6 leading-relaxed flex-grow">${p.desc}</p>
                         <div class="flex flex-wrap gap-2 mt-auto">
                             ${p.tags.map(t => `<span class="px-3 py-1 rounded-md text-xs font-medium bg-white/5 border border-white/10 text-gray-300">${t}</span>`).join('')}
