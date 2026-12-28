@@ -438,6 +438,7 @@
                 license: "MIT",
                 tags: ["Swift", "SwiftUI", "PencilKit"],
                 link: "https://github.com/icode100/iNotes",
+                hasDownload: true,
                 color: "from-cyan-500 to-blue-500"
             },
             {
@@ -447,6 +448,7 @@
                 license: "MIT",
                 tags: ["Swift", "AppKit", "macOS"],
                 link: "https://github.com/icode100/macemo",
+                hasDownload: true,
                 color: "from-yellow-400 to-orange-500"
             },
             {
@@ -500,6 +502,16 @@
                         <div class="flex flex-wrap gap-2 mt-auto">
                             ${p.tags.map(t => `<span class="px-3 py-1 rounded-md text-xs font-medium bg-white/5 border border-white/10 text-gray-300">${t}</span>`).join('')}
                         </div>
+                        ${p.hasDownload ? `
+                            <a href="${p.link}/releases/latest" target="_blank" rel="noopener noreferrer"
+                               aria-label="Download ${p.title} from GitHub Releases"
+                               class="mt-5 inline-flex self-start items-center gap-2 rounded-lg bg-cyan-400 px-5 py-3 text-sm font-bold text-slate-950 hover:bg-cyan-300 focus-visible:outline-offset-4 transition-colors">
+                                <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/>
+                                </svg>
+                                Download
+                            </a>
+                        ` : ''}
                     </div>
                 </div>
             `).join('');
@@ -848,7 +860,8 @@
             }
 
             projectCards.forEach(card => {
-                card.addEventListener('click', () => {
+                card.addEventListener('click', event => {
+                    if (event.target.closest('a')) return;
                     const projectIndex = card.getAttribute('data-project-index');
                     const project = projects[projectIndex];
 
