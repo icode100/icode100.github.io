@@ -343,10 +343,13 @@
                 </a>
                 <article class="glass-card md:col-span-2 min-w-0 rounded-2xl p-5 md:p-8">
                     <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
-                        <h3 class="text-2xl font-bold">GitHub contributions</h3>
+                        <h3 class="text-2xl font-bold">GitHub commits</h3>
+                        <select id="activity-year" aria-label="Commit history period" class="bg-slate-900 text-cyan-300 rounded-lg px-3 py-2 text-sm border border-white/10">
+                            <option value="recent">Last 12 months</option>
+                        </select>
                         <a href="https://github.com/icode100" target="_blank" rel="noopener noreferrer" class="text-cyan-400 hover:underline">@icode100 ↗</a>
                     </div>
-                    <p id="activity-summary" class="text-sm text-gray-400 mb-3">Loading contribution history…</p>
+                    <p id="activity-summary" aria-live="polite" class="text-sm text-gray-400 mb-3">Loading commit history…</p>
                     <div id="activity-scroll" class="overflow-x-auto pb-3" tabindex="0" aria-label="GitHub activity by day">
                         <div id="activity-grid" class="activity-grid"></div>
                     </div>
@@ -616,27 +619,51 @@
         // --- 5. Data Fetching & Counter Animation ---
         async function loadActivity() {
             const summary = document.getElementById('activity-summary');
+            const picker = document.getElementById('activity-year');
+            // Scheduled bot commits refresh the raw file even between Pages deployments.
             const sources = [
-                'https://github-contributions-api.jogruber.de/v4/icode100?y=last',
+                'https://raw.githubusercontent.com/icode100/icode100.github.io/main/data/github_activity.json',
                 'data/github_activity.json'
             ];
             for (const source of sources) {
                 try {
                     const response = await fetch(source, { signal: AbortSignal.timeout(8000) });
                     if (!response.ok) continue;
-                    const { contributions } = await response.json();
-                    if (!contributions?.length) continue;
-                    renderActivity(contributions, summary);
+                    const { counts, asOf } = await response.json();
+                    if (!counts || !asOf || !Object.keys(counts).length) continue;
+                    const years = [...new Set(Object.keys(counts).map(date => date.slice(0, 4)))];
+                    for (const year of years.sort().reverse()) picker.add(new Option(year, year));
+                    const update = () => renderActivity(commitDays(counts, asOf, picker.value), summary);
+                    picker.addEventListener('change', update);
+                    update();
                     return;
                 } catch {
-                    // Use the bundled snapshot if the public feed is unavailable.
+                    // Fall back to the last snapshot deployed with the portfolio.
                 }
             }
-            summary.textContent = 'View contribution history on GitHub using the profile link above.';
+            picker.hidden = true;
+            summary.textContent = 'View commit history on GitHub using the profile link above.';
+        }
+
+        function commitDays(counts, asOf, period) {
+            const recent = period === 'recent';
+            const end = recent || period === asOf.slice(0, 4) ? asOf : period + '-12-31';
+            const cursor = new Date(recent ? end : period + '-01-01');
+            if (recent) cursor.setUTCDate(cursor.getUTCDate() - 364);
+            const days = [];
+            while (cursor <= new Date(end)) {
+                const date = cursor.toISOString().slice(0, 10);
+                const count = counts[date] || 0;
+                const level = count >= 10 ? 4 : count >= 5 ? 3 : count >= 2 ? 2 : count;
+                days.push({ date, count, level });
+                cursor.setUTCDate(cursor.getUTCDate() + 1);
+            }
+            return days;
         }
 
         function renderActivity(days, summary) {
             const grid = document.getElementById('activity-grid');
+            grid.replaceChildren();
             const colors = ['#252934', '#164e63', '#0e7490', '#06b6d4', '#67e8f9'];
             const offset = new Date(days[0].date).getUTCDay();
             const weeks = Math.ceil((offset + days.length) / 7);
@@ -645,7 +672,7 @@
                 month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC'
             });
             const total = days.reduce((sum, day) => sum + day.count, 0);
-            summary.textContent = `${total.toLocaleString()} contributions · ${dateLabel(days[0].date)} – ${dateLabel(days.at(-1).date)}`;
+            summary.textContent = `${total.toLocaleString()} public commits · ${dateLabel(days[0].date)} – ${dateLabel(days.at(-1).date)}`;
 
             function cell(column, row, label = '') {
                 const el = document.createElement('span');
@@ -664,10 +691,10 @@
                 const day = cell(week + 2, 2 + (offset + i) % 7);
                 day.className = 'activity-day';
                 day.style.backgroundColor = colors[level];
-                day.title = `${dateLabel(date)} · ${count} contribution${count === 1 ? '' : 's'}`;
+                day.title = `${dateLabel(date)} · ${count} commit${count === 1 ? '' : 's'}`;
             });
             const legend = document.getElementById('activity-legend');
-            legend.append('Less');
+            legend.replaceChildren('Less');
             for (const color of colors) {
                 const swatch = document.createElement('span');
                 swatch.className = 'activity-day w-3';
