@@ -434,7 +434,8 @@
             {
                 title: "iNotes",
                 icon: "media/inotes.png",
-                desc: "A native notebook for Mac and iPad that combines handwriting, Markdown and LaTeX equations on the same page.",
+                desc: "Combine handwriting, Markdown and LaTeX on one page on Mac or iPad. iNotes saves notes locally, requires no account and collects no telemetry.",
+                license: "MIT",
                 tags: ["Swift", "SwiftUI", "PencilKit"],
                 link: "https://github.com/icode100/iNotes",
                 color: "from-cyan-500 to-blue-500"
@@ -442,7 +443,8 @@
             {
                 title: "Macemo",
                 icon: "media/macemo.png",
-                desc: "An offline emoji picker for the Mac menu bar. Search by phrases like “puppy eyes” or type a colon shortcut to insert an emoji.",
+                desc: "Search and copy emoji offline from the Mac menu bar without granting any permissions. Optional shortcut autocomplete requires Accessibility access.",
+                license: "MIT",
                 tags: ["Swift", "AppKit", "macOS"],
                 link: "https://github.com/icode100/macemo",
                 color: "from-yellow-400 to-orange-500"
@@ -494,6 +496,7 @@
                             ${p.title}
                         </h3>
                         <p class="text-gray-400 mb-6 leading-relaxed flex-grow">${p.desc}</p>
+                        ${p.license ? `<p class="mb-3 text-sm font-medium text-emerald-300">Open source · ${p.license} license</p>` : ''}
                         <div class="flex flex-wrap gap-2 mt-auto">
                             ${p.tags.map(t => `<span class="px-3 py-1 rounded-md text-xs font-medium bg-white/5 border border-white/10 text-gray-300">${t}</span>`).join('')}
                         </div>
