@@ -1,7 +1,4 @@
 <svg font-family="Arial, sans-serif" font-size="12" xmlns="http://www.w3.org/2000/svg" width="800" height="196" viewBox="0 0 800 196" fill="#59636e">
-  <rect x="49" y="103" width="11" height="11" rx="2" fill="#eff2f5">
-    <title>2025-12-31 · 0 commits</title>
-  </rect>
   <text x="49" y="51">Jan</text>
   <rect x="49" y="117" width="11" height="11" rx="2" fill="#22d3ee">
     <title>2026-01-01 · 2 commits</title>
@@ -1106,8 +1103,11 @@
   <rect x="777" y="103" width="11" height="11" rx="2" fill="#eff2f5">
     <title>2026-12-30 · 0 commits</title>
   </rect>
+  <rect x="777" y="117" width="11" height="11" rx="2" fill="#eff2f5">
+    <title>2026-12-31 · 0 commits</title>
+  </rect>
   <text fill="#1f2328" font-size="17" font-weight="bold" x="5" y="23">405 public commits · 99 active days</text>
-  <text text-anchor="end" x="788" y="23">Dec 31, 2025 – Dec 30, 2026</text>
+  <text text-anchor="end" x="788" y="23">Jan 01, 2026 – Dec 31, 2026</text>
   <text x="5" y="85">Mon</text>
   <text x="5" y="113">Wed</text>
   <text x="5" y="141">Fri</text>
