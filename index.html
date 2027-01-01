@@ -405,6 +405,7 @@
                 desc: "Check battery levels and switch between ANC and ambient sound on compatible headphones and earbuds from the Mac menu bar. Tune playback with a five-band EQ.",
                 tags: ["Swift", "SwiftUI", "Core Audio"],
                 link: "https://github.com/icode100/Heady",
+                dmg: "https://github.com/icode100/Heady/releases/download/0.0.1/Heady-0.0.1-macOS-arm64.dmg",
                 hasDownload: true,
                 color: "from-emerald-400 to-teal-500"
             },
@@ -463,8 +464,9 @@
                             ${p.tags.map(t => `<span class="px-3 py-1 rounded-md text-xs font-medium bg-white/5 border border-white/10 text-gray-300">${t}</span>`).join('')}
                         </div>
                         ${p.hasDownload ? `
-                            <a href="${p.link}/releases/latest" target="_blank" rel="noopener noreferrer"
-                               aria-label="Download ${p.title} from GitHub Releases"
+                            <a href="${p.dmg || p.link + '/releases/latest'}" rel="noopener noreferrer"
+                               ${p.dmg ? `download data-dmg-repo="${p.link}"` : 'target="_blank"'}
+                               aria-label="Download ${p.title} ${p.dmg ? 'for macOS (Apple silicon DMG)' : 'from GitHub Releases'}"
                                class="mt-5 inline-flex self-start items-center gap-2 rounded-lg bg-cyan-400 px-5 py-3 text-sm font-bold text-slate-950 hover:bg-cyan-300 focus-visible:outline-offset-4 transition-colors">
                                 <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                                     <path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/>
@@ -475,6 +477,36 @@
                     </div>
                 </div>
             `).join('');
+
+            container.querySelectorAll('[data-dmg-repo]').forEach(link => {
+                const ready = resolveLatestDmg(link);
+                // A click during lookup should still download the newest installer.
+                async function waitForDmg(event) {
+                    event.preventDefault();
+                    await ready;
+                    window.location.assign(link.href);
+                }
+                link.addEventListener('click', waitForDmg);
+                ready.then(() => link.removeEventListener('click', waitForDmg));
+            });
+        }
+
+        async function resolveLatestDmg(link) {
+            const repo = link.dataset.dmgRepo;
+            try {
+                const response = await fetch(`https://api.github.com/repos${new URL(repo).pathname}/releases/latest`, {
+                    signal: AbortSignal.timeout(5000)
+                });
+                if (!response.ok) return;
+                const release = await response.json();
+                const dmg = release.assets.find(asset =>
+                    asset.state === 'uploaded' && asset.name.endsWith('-macOS-arm64.dmg') &&
+                    asset.browser_download_url.startsWith(repo + '/releases/download/')
+                );
+                if (dmg) link.href = dmg.browser_download_url;
+            } catch {
+                // Keep the direct installer link if the release API is unavailable.
+            }
         }
 
         // --- 3. Animation Setup (GSAP + Three.js) ---
