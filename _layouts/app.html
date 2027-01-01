@@ -1,0 +1,129 @@
+{% assign app = site.data.apps[page.app] %}
+{% assign repo = 'https://github.com/icode100/' | append: app.repo %}
+{% assign platform = 'Apple silicon' %}
+{% if app.arch == 'universal' %}{% assign platform = 'Intel & Apple silicon' %}{% endif %}
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{{ app.name }} for Mac · Ipsit Das</title>
+    <meta name="description" content="{{ app.description | escape }}">
+    <meta name="theme-color" content="#0a0b0e">
+    <link rel="canonical" href="https://icode100.github.io/{{ page.app }}/">
+    <link rel="icon" type="image/png" href="/media/{{ page.app }}.png">
+    <meta property="og:title" content="{{ app.name }} for Mac">
+    <meta property="og:description" content="{{ app.tagline | escape }}">
+    <meta property="og:url" content="https://icode100.github.io/{{ page.app }}/">
+    <meta property="og:image" content="https://icode100.github.io/media/apps/{{ page.app }}/{{ app.previews.first.file }}">
+    <link rel="stylesheet" href="/assets/app.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&amp;family=Outfit:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+    <script defer src="/assets/downloads.js"></script>
+    <script defer src="/assets/app.js"></script>
+</head>
+<body class="{{ page.app }}">
+    <svg aria-hidden="true" class="symbols" xmlns="http://www.w3.org/2000/svg">
+        <symbol id="back" viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7"/></symbol>
+        <symbol id="next" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+        <symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></symbol>
+        <symbol id="star" viewBox="0 0 24 24"><path d="m12 2 3.1 6.4 7 1-5.05 5 1.2 7-6.25-3.3-6.25 3.3 1.2-7-5.05-5 7-1Z"/></symbol>
+        <symbol id="external" viewBox="0 0 24 24"><path d="M6 18 18 6H7m11 0v11"/></symbol>
+        <symbol id="expand" viewBox="0 0 24 24"><path d="M14 4h6v6m0-6-7 7M10 20H4v-6m0 6 7-7"/></symbol>
+        <symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19"/></symbol>
+        <symbol id="copy" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.8 1.8M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.8-1.8"/></symbol>
+    </svg>
+    <header>
+        <nav class="wrap" aria-label="Portfolio">
+            <a class="brand" href="/" aria-label="Ipsit Das home">IC<span>100</span></a>
+            <a class="back" href="/#projects"><svg aria-hidden="true"><use href="#back"/></svg>Applications</a>
+            <div class="switcher">
+                {% for item in site.data.apps %}
+                <a href="/{{ item[0] }}/" {% if page.app == item[0] %}aria-current="page"{% endif %} aria-label="{{ item[1].name }}">
+                    <img src="/media/{{ item[0] }}.png" alt="" width="26" height="26"><span>{{ item[1].name }}</span>
+                </a>
+                {% endfor %}
+            </div>
+        </nav>
+    </header>
+    <main class="wrap">
+        <section class="hero" aria-labelledby="name">
+            <img class="app-icon" src="/media/{{ page.app }}.png" width="150" height="150" alt="">
+            <div class="identity">
+                <h1 id="name">{{ app.name }}</h1>
+                <p class="tagline">{{ app.tagline }}</p>
+                <p class="byline"><a href="/#about">Ipsit Das</a><span>·</span>{{ app.category | escape }}</p>
+            </div>
+            <div class="actions">
+                <a class="download" href="{{ repo }}/releases/download/{{ app.tag }}/{{ app.file }}" data-dmg-repo="{{ repo }}" data-dmg-arch="{{ app.arch }}" download rel="noopener noreferrer">
+                    <svg aria-hidden="true"><use href="#download"/></svg>Download for Mac
+                </a>
+                <a class="stars" href="{{ repo }}" target="_blank" rel="noopener noreferrer">
+                    GitHub <span><svg aria-hidden="true"><use href="#star"/></svg><b id="stars">{{ app.stars }}</b><span class="sr-only"> GitHub stars</span></span>
+                </a>
+            </div>
+        </section>
+        <dl class="facts">
+            <div><dt>Price</dt><dd>Free</dd></div>
+            <div><dt>Version</dt><dd id="version">{{ app.tag | remove_first: 'v' }}</dd></div>
+            <div><dt>Size</dt><dd id="size">{{ app.size }}</dd></div>
+            <div><dt>Requires</dt><dd>macOS {{ app.minimum }}+</dd></div>
+            <div><dt>Processor</dt><dd>{{ platform | escape }}</dd></div>
+            <div><dt>License</dt><dd><a href="{{ repo }}/blob/main/LICENSE">MIT <svg aria-hidden="true"><use href="#external"/></svg></a></dd></div>
+        </dl>
+        <section class="gallery" aria-labelledby="preview-title">
+            <div class="section-head">
+                <h2 id="preview-title">Screenshots</h2>
+                <div class="controls" hidden>
+                    <button class="circle prev" aria-label="Previous screenshots" aria-controls="shots"><svg aria-hidden="true"><use href="#next"/></svg></button>
+                    <button class="circle next" aria-label="Next screenshots" aria-controls="shots"><svg aria-hidden="true"><use href="#next"/></svg></button>
+                </div>
+            </div>
+            <div id="shots" class="shots">
+                {% for preview in app.previews %}
+                <a class="shot" href="/media/apps/{{ page.app }}/{{ preview.file }}" aria-label="Enlarge screenshot · {{ preview.title }}">
+                    <span class="shot-title">{{ preview.title }}</span>
+                    <svg class="expand" aria-hidden="true"><use href="#expand"/></svg>
+                    <img src="/media/apps/{{ page.app }}/{{ preview.file }}" alt="{{ preview.alt | escape }}" decoding="async" {% if forloop.index > 2 %}loading="lazy"{% endif %}>
+                </a>
+                {% endfor %}
+            </div>
+        </section>
+        <div class="details">
+            <section class="about">
+                <h2>About {{ app.name }}</h2>
+                <p>{{ app.about }}</p>
+                {% for feature in app.features %}
+                <h3>{{ feature.title }}</h3>
+                <p>{{ feature.text }}</p>
+                {% endfor %}
+            </section>
+            <aside>
+                <h2>App information</h2>
+                <details open>
+                    <summary>How to install</summary>
+                    <p>Open the DMG, drag {{ app.name }} into Applications and eject the disk image. Open {{ app.name }} from Applications.</p>
+                    <p>{{ app.start }}</p>
+                    <p>This build is not notarized by Apple. macOS may block it. <a href="{{ repo }}#readme">Read the installation guide</a>.</p>
+                </details>
+                <details><summary>Compatibility</summary><p>{{ app.compatibility }}</p></details>
+                <details><summary>Privacy and permissions</summary><p>{{ app.privacy }}</p></details>
+                <a class="resource" href="{{ repo }}/releases/latest">Release notes <span id="date">{{ app.date }}</span><svg aria-hidden="true"><use href="#external"/></svg></a>
+                <a class="resource" href="{{ repo }}/issues">Report an issue <svg aria-hidden="true"><use href="#external"/></svg></a>
+                <button class="resource share" hidden><span aria-live="polite">Copy page link</span><svg aria-hidden="true"><use href="#copy"/></svg></button>
+            </aside>
+        </div>
+    </main>
+    <footer class="wrap"><a href="/#projects"><svg aria-hidden="true"><use href="#back"/></svg>Applications</a><a href="/#contact">Contact Ipsit Das <svg aria-hidden="true"><use href="#external"/></svg></a></footer>
+    <dialog aria-label="Screenshot viewer">
+        <button class="circle close" autofocus aria-label="Close screenshot"><svg aria-hidden="true"><use href="#close"/></svg></button>
+        <img alt="">
+        <div class="viewer-bar">
+            <button class="circle prev" aria-label="Previous screenshot"><svg aria-hidden="true"><use href="#next"/></svg></button>
+            <p aria-live="polite"></p>
+            <button class="circle next" aria-label="Next screenshot"><svg aria-hidden="true"><use href="#next"/></svg></button>
+        </div>
+    </dialog>
+</body>
+</html>

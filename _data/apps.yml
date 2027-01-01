@@ -1,0 +1,107 @@
+heady:
+  name: Heady
+  repo: Heady
+  category: Music & Audio
+  tagline: Control your headphones from the Mac menu bar.
+  description: Check earbud and case batteries, switch noise modes and tune a five-band equalizer without reaching for your phone.
+  tag: '0.0.1'
+  file: Heady-0.0.1-macOS-arm64.dmg
+  size: 3 MB
+  arch: arm64
+  minimum: '14.4'
+  stars: 0
+  date: '1 Jan 2027'
+  previews:
+    - file: galaxy.png
+      title: Check every battery
+      alt: Galaxy Buds Core showing separate battery levels for both earbuds and the case.
+    - file: cmf.png
+      title: Switch listening modes
+      alt: CMF Headphone Pro showing noise control modes, EQ presets and shortcuts.
+    - file: editor.png
+      title: Tune your sound
+      alt: Heady’s five-band Mac equalizer with the Bright preset.
+    - file: oneplus.png
+      title: Adjust tap controls
+      alt: OnePlus Buds 4 preview with noise modes and playback controls.
+  about: Click the headphones in your menu bar to see how much charge is left before a call, let outside sound in on your commute or turn on noise cancellation when you sit down to work.
+  features:
+    - title: See what needs charging
+      text: Check the left earbud, right earbud and case separately when your device reports those levels. Pin the lower earbud reading to the menu bar.
+    - title: Set up each pair
+      text: Switch between connected devices, change listening modes and adjust supported touch controls. Choose a device model manually if you renamed your headphones.
+    - title: Shape the sound
+      text: Pick a hardware EQ preset or adjust five frequency bands on your Mac. Heady remembers your Mac EQ settings for each device.
+  compatibility: Hardware controls vary by model and firmware. Heady supports selected Samsung Galaxy Buds, Nothing, CMF, OnePlus and Nord models. Noise devices support Mac EQ and available system battery readings.
+  privacy: Bluetooth access enables device controls. Mac EQ also needs system audio recording permission to process playback locally. Heady saves no audio.
+  start: Click the headphones in the menu bar, allow Bluetooth access and choose your device. Try a preview to explore without connecting headphones.
+
+inotes:
+  name: iNotes
+  repo: iNotes
+  category: Productivity
+  tagline: Keep handwriting, text and diagrams on the same page.
+  description: Organize notes into workbooks, sketch diagrams and write Markdown or LaTeX offline. Browse earlier saves and restore a page as a copy.
+  tag: v2.0.1
+  file: iNotes-2.0.1-build2047-arm64.dmg
+  size: 39 MB
+  arch: arm64
+  minimum: '14'
+  stars: 1
+  date: '25 Dec 2026'
+  previews:
+    - file: field.png
+      title: Organize your notebooks
+      alt: A sample field journal with chapters, numbered pages and a coastal colour study on dotted paper.
+    - file: waves.png
+      title: Mix equations and ink
+      alt: A physics page in dark mode with a typeset sine equation and two sketched waves on grid paper.
+    - file: plan.png
+      title: Map out a project
+      alt: A photo journal plan with connected shapes and an editable table.
+  about: Keep your lecture notes, sketches and project plans together. Start with a workbook, divide it into chapters and topics, then switch between numbered pages as you write.
+  features:
+    - title: Write and draw together
+      text: Type on the page, add a text box or draw in ink. Use the lasso to move a sketch and resize text boxes to fit around it.
+    - title: Explain a difficult idea
+      text: Connect shapes with arrows, edit tables and typeset equations. Markdown previews can show syntax-coloured code and LaTeX while you work offline.
+    - title: Revisit an earlier draft
+      text: Browse saved versions and recover a page or an entire workbook as a copy. Export finished pages as PDFs or PNGs.
+  compatibility: This download is for Apple silicon Macs. The project also includes an iPad target. The Mac installer does not install on iPad.
+  privacy: Your notes live on your device. You can write offline without an account. iNotes does not collect telemetry.
+  start: Open a workbook, add a chapter and create a page. Choose the pen for ink or the text tool to start typing.
+
+macemo:
+  name: Macemo
+  repo: macemo
+  category: Utilities
+  tagline: Find the emoji you mean, even without its name.
+  description: Search by everyday words, copy emoji from the Mac menu bar and turn shortcuts into emoji as you type.
+  tag: v1.1.0
+  file: Macemo-v1.1.0-universal.dmg
+  size: 586 KB
+  arch: universal
+  minimum: '13'
+  stars: 1
+  date: '27 Dec 2026'
+  previews:
+    - file: Browser.png
+      title: Browse quick picks
+      alt: Macemo’s emoji grid with category tabs, skin tone options and a copy button.
+    - file: Search.png
+      title: Search in your words
+      alt: Searching for puppy eyes returns the pleading face emoji.
+    - file: Suggestions.png
+      title: Type a shortcut
+      alt: Inline suggestions for heart, heart eyes and heart hands.
+  about: Find an emoji without interrupting a conversation. Press Control–Command–E to bring up the picker, type a phrase like “puppy eyes” and press Return to copy the result.
+  features:
+    - title: Search either way
+      text: Try “happy tears” or “namaste” to find a match. Paste an emoji into the search field to discover its shortcuts.
+    - title: Make it yours
+      text: Choose a skin tone, browse your recent picks and add your own names for the emoji you use most.
+    - title: Complete a shortcut inline
+      text: 'Enable autocomplete and type :heart to see suggestions. Use the arrow keys to choose one, then press Return or Tab to insert it.'
+  compatibility: The universal Mac app works on Intel and Apple silicon. Emoji appearance depends on the fonts available in your version of macOS.
+  privacy: Search and copy work offline without permissions. Optional inline autocomplete needs Accessibility access. Macemo stores your shortcuts and recent emoji locally and saves no typing history.
+  start: Click the smile in the menu bar or press Control–Command–E. Pick an emoji and press Return to copy it.
