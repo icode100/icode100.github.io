@@ -406,7 +406,7 @@
                 tags: ["Swift", "SwiftUI", "Core Audio"],
                 link: "https://github.com/icode100/Heady",
                 dmg: "https://github.com/icode100/Heady/releases/download/0.0.1/Heady-0.0.1-macOS-arm64.dmg",
-                hasDownload: true,
+                dmgArch: "arm64",
                 color: "from-emerald-400 to-teal-500"
             },
             {
@@ -416,7 +416,8 @@
                 license: "MIT",
                 tags: ["Swift", "SwiftUI", "PencilKit"],
                 link: "https://github.com/icode100/iNotes",
-                hasDownload: true,
+                dmg: "https://github.com/icode100/iNotes/releases/download/v2.0.1/iNotes-2.0.1-build2047-arm64.dmg",
+                dmgArch: "arm64",
                 color: "from-cyan-500 to-blue-500"
             },
             {
@@ -426,7 +427,8 @@
                 license: "MIT",
                 tags: ["Swift", "AppKit", "macOS"],
                 link: "https://github.com/icode100/macemo",
-                hasDownload: true,
+                dmg: "https://github.com/icode100/macemo/releases/download/v1.1.0/Macemo-v1.1.0-universal.dmg",
+                dmgArch: "universal",
                 color: "from-yellow-400 to-orange-500"
             },
             {
@@ -463,10 +465,10 @@
                         <div class="flex flex-wrap gap-2 mt-auto">
                             ${p.tags.map(t => `<span class="px-3 py-1 rounded-md text-xs font-medium bg-white/5 border border-white/10 text-gray-300">${t}</span>`).join('')}
                         </div>
-                        ${p.hasDownload ? `
-                            <a href="${p.dmg || p.link + '/releases/latest'}" rel="noopener noreferrer"
-                               ${p.dmg ? `download data-dmg-repo="${p.link}"` : 'target="_blank"'}
-                               aria-label="Download ${p.title} ${p.dmg ? 'for macOS (Apple silicon DMG)' : 'from GitHub Releases'}"
+                        ${p.dmg ? `
+                            <a href="${p.dmg}" download rel="noopener noreferrer"
+                               data-dmg-repo="${p.link}" data-dmg-arch="${p.dmgArch}"
+                               aria-label="Download ${p.title} for macOS (${p.dmgArch === 'universal' ? 'Universal' : 'Apple silicon'} DMG)"
                                class="mt-5 inline-flex self-start items-center gap-2 rounded-lg bg-cyan-400 px-5 py-3 text-sm font-bold text-slate-950 hover:bg-cyan-300 focus-visible:outline-offset-4 transition-colors">
                                 <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                                     <path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/>
@@ -499,10 +501,14 @@
                 });
                 if (!response.ok) return;
                 const release = await response.json();
-                const dmg = release.assets.find(asset =>
-                    asset.state === 'uploaded' && asset.name.endsWith('-macOS-arm64.dmg') &&
-                    asset.browser_download_url.startsWith(repo + '/releases/download/')
-                );
+                const suffix = `-${link.dataset.dmgArch}.dmg`;
+                const base = `${repo}/releases/download/${release.tag_name}/`;
+                // A single release can contain more than one build of the same app.
+                const build = asset => Number(asset.name.match(/-build(\d+)-/i)?.[1] ?? 0);
+                const [dmg] = release.assets
+                    .filter(asset => asset.state === 'uploaded' && asset.name.endsWith(suffix) &&
+                        asset.browser_download_url === base + asset.name)
+                    .sort((a, b) => build(b) - build(a) || Date.parse(b.created_at) - Date.parse(a.created_at));
                 if (dmg) link.href = dmg.browser_download_url;
             } catch {
                 // Keep the direct installer link if the release API is unavailable.
